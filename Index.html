@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Dish Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+    .box { max-width: 600px; background: white; padding: 20px; margin: auto; border-radius: 10px; }
+    input, select, button {
+      width: 100%; padding: 12px; margin-top: 10px; font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>AI Grocery & Recipe Helper 🍳</h2>
+
+    <input id="dish" placeholder="Enter a dish – e.g. pasta bolognese" />
+
+    <select id="category">
+      <option value="cheap">Cheap</option>
+      <option value="healthy">Healthy</option>
+      <option value="environmentally friendly">Eco Friendly</option>
+    </select>
+
+    <button onclick="ask()">Find products + recipe</button>
+
+    <div id="result">Result will appear here...</div>
+  </div>
+
+  <script>
+    async function ask() {
+      const dish = document.getElementById('dish').value;
+      const category = document.getElementById('category').value;
+      const resultDiv = document.getElementById('result');
+
+      if (!dish) {
+        resultDiv.innerText = "Please type a dish first.";
+        return;
+      }
+
+      resultDiv.innerText = "Thinking...";
+
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dish, category })
+      });
+
+      const data = await res.json();
+      resultDiv.innerText = data.result;
+    }
+  </script>
+</body>
+</html>
+
